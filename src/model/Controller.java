@@ -269,4 +269,28 @@ public class Controller {
 
     }
 
+     /**
+     * Description: Converts a 2D String matrix into a formatted String ready for
+     * console printing.
+     * 
+     * @param matrix The 2D String matrix to be converted.
+     * @return A formatted String representation of the matrix.
+     */
+    public String matrixToString(String[][] matrix) {
+        if (matrix == null || matrix.length == 0) {
+            return "Matrix is empty or null.";
+        }
+
+        StringBuilder result = new StringBuilder();
+
+        for (String[] row : matrix) {
+            for (String cell : row) {
+                result.append(cell != null ? cell : " ").append("\t"); // Add tab spacing between columns
+            }
+            result.append("\n"); // Add a new line after each row
+        }
+
+        return result.toString();
+    }
+
 }
